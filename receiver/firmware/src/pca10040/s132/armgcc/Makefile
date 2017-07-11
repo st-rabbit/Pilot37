@@ -2,8 +2,9 @@ PROJECT_NAME     := ble_app_cscs_pca10040_s132
 TARGETS          := nrf52832_xxaa
 OUTPUT_DIRECTORY := _build
 
-SDK_ROOT := ../../../../nRF5-SDK
 PROJ_DIR := ../../..
+SDK_ROOT := $(PROJ_DIR)/../nRF5-SDK
+NRF_TOOLS := $(PROJ_DIR)/../nRF5-tools
 
 $(OUTPUT_DIRECTORY)/nrf52832_xxaa.out: \
   LINKER_SCRIPT  := ble_app_cscs_gcc_nrf52.ld
@@ -263,14 +264,14 @@ $(foreach target, $(TARGETS), $(call define_target, $(target)))
 # Flash the program
 flash: $(OUTPUT_DIRECTORY)/nrf52832_xxaa.hex
 	@echo Flashing: $<
-	nrfjprog --program $< -f nrf52 --sectorerase
-	nrfjprog --reset -f nrf52
+	$(NRF_TOOLS)/nrfjprog --program $< -f nrf52 --sectorerase
+	$(NRF_TOOLS)/nrfjprog --reset -f nrf52
 
 # Flash softdevice
 flash_softdevice:
 	@echo Flashing: s132_nrf52_4.0.2_softdevice.hex
-	nrfjprog --program $(SDK_ROOT)/components/softdevice/s132/hex/s132_nrf52_4.0.2_softdevice.hex -f nrf52 --sectorerase 
-	nrfjprog --reset -f nrf52
+	$(NRF_TOOLS)/nrfjprog --program $(SDK_ROOT)/components/softdevice/s132/hex/s132_nrf52_4.0.2_softdevice.hex -f nrf52 --sectorerase 
+	$(NRF_TOOLS)/nrfjprog --reset -f nrf52
 
 erase:
-	nrfjprog --eraseall -f nrf52
+	$(NRF_TOOLS)/nrfjprog --eraseall -f nrf52
